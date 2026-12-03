@@ -1,2 +1,2 @@
 [tools]
-python = "3.12"
+python = { version = "3.12", venv = ".venv" }

@@ -1,4 +1,4 @@
-PYTHON ?= python3
+PYTHON ?= .venv/bin/python3
 MANAGER := $(PYTHON) scripts/manage.py
 RESOURCES ?=
 FORCE_ARG := $(if $(filter 1 true yes,$(FORCE)),--force,)
@@ -7,6 +7,7 @@ FORCE_ARG := $(if $(filter 1 true yes,$(FORCE)),--force,)
 
 help:
 	@echo "可用命令："
+	@echo "  make setup         通过 mise 初始化 .venv 并安装 Python 依赖"
 	@echo "  make bootstrap     校验并恢复正式已安装集合"
 	@echo "  make validate      校验仓库、Skill 与 Agent"
 	@echo "  make test          运行仓库测试"
@@ -22,10 +23,15 @@ help:
 
 bootstrap: doctor sync status device-list
 
-validate:
+setup:
+	@mise install
+	@if [ ! -x $(PYTHON) ]; then mise exec -- python3 -m venv .venv; fi
+	@$(PYTHON) -m pip install -q -r requirements.txt
+
+validate: setup
 	@$(MANAGER) validate
 
-test:
+test: setup
 	@$(PYTHON) -m unittest discover -s tests -v
 
 doctor:

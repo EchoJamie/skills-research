@@ -14,12 +14,11 @@
 
 | Skill | 作用 | 使用方式 |
 |---|---|---|
-| `jamie-working-agreements` | 将高置信度历史纠偏提炼成 Jamie 的个人工作偏好，在任务开始前校准自主判断 | 非简单任务进入调研、设计、实施、协作或交付时主动使用，并只加载当前场景的 `references/` |
 | `apple-app-development` | 应用软件设计、原生交互、Apple Development 签名、Release／DMG 打包与版本约定，提供可适配的打包脚本、产品 tag 发布与站点构建 workflow 模板 | Apple 应用设计、开发、修复或交付时按场景读取功能取舍、设置与交互、版本管理、构建签名打包、GitHub Actions 或原生验证参考，也可通过 `$apple-app-development` 显式调用 |
 | `herdr-parallel-orchestration` | 让主智能体与 Herdr 可见 Agent 持续推进已就绪的独立责任链，优先回填可委派工作并保留全局收口 | 由用户通过 `$herdr-parallel-orchestration` 显式调用 |
 | `code-governance-review` | 基于完整业务逻辑专项审查职责分层、依赖边界、代码治理、可维护性、可扩展性及设计模式必要性 | 关闭隐式调用，由配套 `code_governance_reviewer` Agent 显式加载；不用于通用代码审查 |
 
-`jamie-working-agreements` 与 `herdr-parallel-orchestration` 不属于任何业务系列，因此不标注所属系列。前者不占据业务流程的固定阶段，也不替代具体任务 Skill，只负责在任务开始前应用个人偏好；后者是按需显式调用的独立协作 Skill。`collaboration-workflow` 继续负责通用的多步骤人机协作循环。
+`herdr-parallel-orchestration` 不属于任何业务系列，因此不标注所属系列，是按需显式调用的独立协作 Skill。`collaboration-workflow` 虽为通用协作指导，也已判定为过往研究，见[过往研究资源](#过往研究资源)。
 
 `apple-app-development` 是独立的 Apple 应用开发 Skill，不新增流程阶段或配套 Agent。其设计相关参考分为产品行为决策、场景交互、macOS 实现与验证三层，按任务读取；与通用个人偏好组合使用时，由它承载 Apple 应用的具体约定。
 
@@ -31,9 +30,9 @@
 |---|---|---|---|
 | `code_governance_reviewer` | [`agents/code-governance-reviewer.toml`](../agents/code-governance-reviewer.toml) | 用户或主对话需要代码结构与治理专项审查时启用 | 基于完整业务逻辑只读核验职责、边界、维护与演进问题；不承担通用审查或代码修改 |
 
-## 方案协作系列
+## 方案协作系列（过往研究）
 
-用于把用户给出的目标逐步收敛为已确认方案，再转换为可独立领取的开发工具包。
+用于把用户给出的目标逐步收敛为已确认方案，再转换为可独立领取的开发工具包。该系列已判定为过往研究，不纳入正式版本、不再衔接使用；本节描述其原有设计关系，资源留存位置见[过往研究资源](#过往研究资源)。
 
 ```mermaid
 flowchart LR
@@ -73,7 +72,7 @@ flowchart LR
 
 ### 配套 Agent
 
-`solution-to-development-toolkit` 使用两种专业角色：
+`solution-to-development-toolkit` 原有两种专业角色，两者已随该系列下线、不再接入设备，下表描述原有分工：
 
 | Agent | 配置 | 启用条件 | 文件所有权 |
 |---|---|---|---|
@@ -82,9 +81,9 @@ flowchart LR
 
 架构师对专业拆分结论负责，交互设计师对必要交互及其落实负责；两者只写主对话明确分配的文档路径。主对话核对事实与交付一致性、组织专业分歧处理，并将影响已确认方案的关键决策交给用户，不代替专业判断或允许并发修改同一文件。
 
-## Echo 实施规划系列
+## Echo 实施规划系列（过往研究）
 
-用于把已经确定的功能需求转换为版本化实施方案、开发工具包和最终目标边界，并通过独立审核控制事实、范围与对象一致性。
+用于把已经确定的功能需求转换为版本化实施方案、开发工具包和最终目标边界，并通过独立审核控制事实、范围与对象一致性。该系列已判定为过往研究，不纳入正式版本；本节描述其原有设计关系，资源留存位置见[过往研究资源](#过往研究资源)。
 
 ```mermaid
 flowchart LR
@@ -109,6 +108,18 @@ flowchart LR
 `echo-planpack-review` 是交给独立审核子代理加载的 Skill，不是固定的自定义 Agent TOML。方案复审和工具包审核优先复用同一独立审核会话；无法维持独立性或上下文时才重新建立审核者。
 
 该系列的设计、验证和复盘材料见 [`research/plan-feature-execution/`](../research/plan-feature-execution/README.md)。
+
+## 过往研究资源
+
+下列资源保留源码与既有设计说明，但判定为过往研究：不纳入正式版本、不接入设备，也不作为当前协作流程的一环。
+
+| 资源 | 原定位 | 现状 |
+|---|---|---|
+| `jamie-working-agreements` | 非简单任务开始前按场景加载个人工作偏好 | 个人偏好本质，按调研留存副本保留在 `skills/jamie-working-agreements/`，不再正式使用 |
+| `solution-step-alignment`、`solution-refinement`、`solution-design-style`、`solution-to-development-toolkit` | 方案协作系列主链与横切约束 | 保留在 `skills/` 对应目录 |
+| `echo-planpack`、`echo-planpack-review` | Echo 实施规划系列 | 保留在 `skills/` 对应目录，研究记录见 [`research/plan-feature-execution/`](../research/plan-feature-execution/README.md) |
+| `collaboration-workflow` | 多步骤工作中的通用协作基线（跨阶段横切） | 保留在 `skills/collaboration-workflow/`；内容是通用性指导，暂留研究范围，不做正式调用 |
+| `toolkit_architect`、`interaction_designer` | 方案协作系列的配套 Agent | 已移出正式集合、不再接入设备；配置保留在 `agents/` 供研究回查 |
 
 ## 维护规则
 

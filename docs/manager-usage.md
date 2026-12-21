@@ -47,7 +47,7 @@ agent:<agent-file-name-without-toml>
 多个资源以空格分隔，例如：
 
 ```bash
-make qa-link RESOURCES="skill:solution-to-development-toolkit agent:toolkit-architect"
+make qa-link RESOURCES="skill:apple-app-development agent:code-governance-reviewer"
 ```
 
 ## 只读检查
